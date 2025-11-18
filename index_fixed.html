@@ -1,0 +1,1290 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新思想教育 - 引领未来教育的先行者</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS 动画库 -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+            .hero-gradient {
+                background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+            }
+            .service-gradient {
+                background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            }
+            .stats-gradient {
+                background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            }
+            .testimonial-gradient {
+                background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">新</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800">新思想教育</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors font-medium">首页</a>
+                <a href="#services" class="text-gray-600 hover:text-primary transition-colors font-medium">教育特色</a>
+                <a href="#teachers" class="text-gray-600 hover:text-primary transition-colors font-medium">师资力量</a>
+                <a href="#courses" class="text-gray-600 hover:text-primary transition-colors font-medium">课程体系</a>
+                <a href="#success" class="text-gray-600 hover:text-primary transition-colors font-medium">成功案例</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition-colors font-medium">立即咨询</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 hover:text-primary">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">首页</a>
+                <a href="#services" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">教育特色</a>
+                <a href="#teachers" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">师资力量</a>
+                <a href="#courses" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">课程体系</a>
+                <a href="#success" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">成功案例</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition-colors py-2 font-medium">立即咨询</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="hero-gradient text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0 bg-[url('https://p26-doubao-search-sign.byteimg.com/labis/d3f856bc529dd5a3767950b67542d627~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=yfggq6yC6Mtr5O4B3GzYTIw3blo%3D')] bg-cover bg-center"></div>
+        </div>
+        <!-- 装饰元素 -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+            <div class="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full"></div>
+            <div class="absolute top-1/2 left-1/4 w-10 h-10 bg-white/10 rounded-full"></div>
+        </div>
+        <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        激发<span class="text-yellow-300">无限潜能</span>，培育<span class="text-yellow-300">未来领袖</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-white/90">
+                        新思想教育致力于为学生提供创新教育解决方案，通过个性化教学方法和先进教育理念，帮助每一位学生发现自己的天赋与潜能，实现学业与人生的双重成功。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-white text-primary font-bold py-3 px-8 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg text-center">
+                            免费教育咨询
+                        </a>
+                        <a href="#services" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white/10 transition-all text-center">
+                            了解教育特色
+                        </a>
+                    </div>
+                    <div class="mt-10 flex items-center space-x-6">
+                        <div class="flex -space-x-2">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/ffb34cf9327800beb486e9fa2b3d8d4c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=uVfu%2BofVwv6ZZ%2BzYBo9blU20wAg%3D" alt="学生" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/labis/b100ae0cd86b786ccf5bd2dc50f1bc00~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=BszmkzYMefA95IBcQHBChQPNDDc%3D" alt="学生" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://p11-doubao-search-sign.byteimg.com/mosaic-legacy/6c3900042ddff5114581~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=PsqTS8VokcH44g0dg2C4YGrfFGE%3D" alt="学生" class="w-10 h-10 rounded-full border-2 border-white">
+                        </div>
+                        <div>
+                            <div class="flex items-center">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-300"></i>
+                                    <i class="fa fa-star text-yellow-300"></i>
+                                    <i class="fa fa-star text-yellow-300"></i>
+                                    <i class="fa fa-star text-yellow-300"></i>
+                                    <i class="fa fa-star text-yellow-300"></i>
+                                </div>
+                                <span class="ml-2 font-medium">4.9/5</span>
+                            </div>
+                            <p class="text-sm text-white/80">来自10000+家长的好评</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/957828800099516468~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=Z1AEzO7m%2BIyFjct8WctoU3shUME%3D" alt="新思想教育" class="w-64 h-64 mx-auto animate-float rounded-lg shadow-2xl">
+                        <div class="absolute -top-4 -right-4 bg-white text-primary p-4 rounded-lg shadow-lg transform rotate-3">
+                            <div class="text-3xl font-bold">98%</div>
+                            <div class="text-sm">学生成绩提升</div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white text-primary p-4 rounded-lg shadow-lg transform -rotate-3">
+                            <div class="text-3xl font-bold">10000+</div>
+                            <div class="text-sm">成功教育案例</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 波浪效果 -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#f9fafb" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,138.7C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 教育特色 -->
+    <section id="services" class="py-16 md:py-24 service-gradient">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">创新教育特色</h2>
+                <p class="text-lg text-gray-600">新思想教育融合先进教育理念与现代科技，打造独特的教育体系，助力学生全面发展。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 特色一 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-user-circle text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">个性化学习方案</h3>
+                    <p class="text-gray-600 mb-4">根据学生的学习特点、兴趣爱好和发展目标，量身定制专属学习计划，激发学习潜能。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>一对一学习评估</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>个性化教学策略</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>学习进度动态调整</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 特色二 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-graduation-cap text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">顶尖师资团队</h3>
+                    <p class="text-gray-600 mb-4">汇聚国内外知名教育专家和一线教师，平均教龄8年以上，教学经验丰富，教学方法独特。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>名校毕业教师团队</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>定期教师培训考核</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>教育专家全程指导</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 特色三 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-laptop text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">科技融合教学</h3>
+                    <p class="text-gray-600 mb-4">结合AI技术和多媒体教学资源，打造沉浸式学习体验，提高学习效率和兴趣。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>AI智能学习系统</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>多媒体互动课件</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>线上线下混合教学</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 特色四 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-comments text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">家校共育机制</h3>
+                    <p class="text-gray-600 mb-4">建立完善的家校沟通体系，定期反馈学习情况，共同促进学生全面发展。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>定期学习报告</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>家长沟通会议</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>家庭教育指导</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 特色五 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-book text-red-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">全人教育理念</h3>
+                    <p class="text-gray-600 mb-4">注重学生德智体美劳全面发展，培养综合素质和创新能力，为未来发展奠定基础。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>学科知识与素养并重</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>创新思维培养</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>社会实践活动</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 特色六 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-line-chart text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">学习效果保障</h3>
+                    <p class="text-gray-600 mb-4">建立科学的学习效果评估体系，定期检测学习成果，确保教学质量和学习效果。</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>阶段性学习评估</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>学习效果跟踪</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span>不满意免费重读</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育数据统计 -->
+    <section class="py-16 md:py-24 stats-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="10000">0</div>
+                    <p class="text-white/80">成功教育案例</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="98">0</div>
+                    <p class="text-white/80">学生成绩提升率</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="200">0</div>
+                    <p class="text-white/80">专业教师团队</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="15">0</div>
+                    <p class="text-white/80">平均提分</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资力量 -->
+    <section id="teachers" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">顶尖师资团队</h2>
+                <p class="text-lg text-gray-600">我们汇聚了国内外知名教育专家和一线教师，平均教龄8年以上，教学经验丰富，教学方法独特。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 教师一 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/cdcc9d31f6deeeb0fec45712c1702178~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984113&amp;x-signature=Mc3sn2U0FPDA9y%2BBud3XglryLhs%3D" alt="张教授" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                            <h3 class="text-xl font-bold">张教授</h3>
+                            <p class="text-sm">数学教研组长</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">5.0</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">北京大学数学专业博士，教龄15年，专注高中数学教学，擅长解题方法指导和数学思维培养。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">高中数学</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">解题方法</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">数学思维</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师二 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/e9b1f3d56334998fd83df65b50a0d543~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984113&amp;x-signature=pUAL%2FI%2BV00aiPe1QvhZ%2BLFSLjjY%3D" alt="李老师" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                            <h3 class="text-xl font-bold">李老师</h3>
+                            <p class="text-sm">英语教研组长</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star-half-o text-yellow-400"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">4.8</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">清华大学英语专业硕士，教龄10年，专注初高中英语教学，擅长语法讲解和口语训练。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">初高中英语</span>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">语法讲解</span>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">口语训练</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师三 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/778011670510174247~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984113&amp;x-signature=FLNBnEQ4wI0If%2BUoFnvwrG2M7Nw%3D" alt="王老师" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                            <h3 class="text-xl font-bold">王老师</h3>
+                            <p class="text-sm">语文教研组长</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">5.0</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">复旦大学中文系博士，教龄12年，专注初高中语文教学，擅长阅读分析和写作指导。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">初高中语文</span>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">阅读分析</span>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">写作指导</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教师四 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-48 relative">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/2c9e4980a0f3ccfa62a85d752727640a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1778984112&amp;x-signature=tawBjXIQcd%2BgpQNw694I9p3qPyg%3D" alt="赵老师" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                            <h3 class="text-xl font-bold">赵老师</h3>
+                            <p class="text-sm">物理教研组长</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="flex">
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star text-yellow-400"></i>
+                                <i class="fa fa-star-half-o text-yellow-400"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">4.7</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">浙江大学物理系博士，教龄10年，专注高中物理教学，擅长物理概念讲解和实验分析。</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">高中物理</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">概念讲解</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">实验分析</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg">
+                    预约名师课程
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程体系 -->
+    <section id="courses" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">精品课程体系</h2>
+                <p class="text-lg text-gray-600">根据学生不同年龄段和学习需求，我们提供全面的课程体系，满足各类学习需求。</p>
+            </div>
+            
+            <!-- 课程分类标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
+                <button class="course-filter bg-primary text-white px-6 py-2 rounded-full font-medium" data-filter="all">
+                    全部课程
+                </button>
+                <button class="course-filter bg-white text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-100" data-filter="primary">
+                    小学课程
+                </button>
+                <button class="course-filter bg-white text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-100" data-filter="middle">
+                    初中课程
+                </button>
+                <button class="course-filter bg-white text-gray-700 px-6 py-2 rounded-full font-medium hover:bg-gray-100" data-filter="high">
+                    高中课程
+                </button>
+            </div>
+            
+            <!-- 课程卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 小学课程 -->
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="primary" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-40 bg-blue-100 flex items-center justify-center">
+                        <i class="fa fa-pencil text-primary text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">小学数学思维培养</h3>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">小学</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">培养数学思维能力，提升解题技巧，为数学学习打下坚实基础。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥80/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="primary" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-40 bg-green-100 flex items-center justify-center">
+                        <i class="fa fa-book text-green-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">小学语文综合素养</h3>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">小学</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">提升阅读理解能力，培养写作兴趣，提高语文综合素质。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥80/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="primary" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-40 bg-orange-100 flex items-center justify-center">
+                        <i class="fa fa-globe text-orange-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">小学英语启蒙</h3>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">小学</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">培养英语学习兴趣，打好英语基础，提高听说读写能力。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥80/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 初中课程 -->
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="middle" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-40 bg-purple-100 flex items-center justify-center">
+                        <i class="fa fa-calculator text-purple-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">初中数学能力提升</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">初中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">巩固基础知识，强化解题能力，提高数学成绩。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥120/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="middle" data-aos="fade-up" data-aos-delay="500">
+                    <div class="h-40 bg-red-100 flex items-center justify-center">
+                        <i class="fa fa-file-text text-red-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">初中语文阅读写作</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">初中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">提升阅读理解能力，掌握写作技巧，备战中考。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥120/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="middle" data-aos="fade-up" data-aos-delay="600">
+                    <div class="h-40 bg-yellow-100 flex items-center justify-center">
+                        <i class="fa fa-headphones text-yellow-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">初中英语强化</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">初中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">强化语法知识，提高听说读写能力，备战中考英语。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥120/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 高中课程 -->
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="high" data-aos="fade-up" data-aos-delay="700">
+                    <div class="h-40 bg-indigo-100 flex items-center justify-center">
+                        <i class="fa fa-superscript text-indigo-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">高中数学冲刺</h3>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">高中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">深入讲解重点难点，强化解题技巧，备战高考数学。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥150/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="high" data-aos="fade-up" data-aos-delay="800">
+                    <div class="h-40 bg-pink-100 flex items-center justify-center">
+                        <i class="fa fa-flask text-pink-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">高中物理化学综合</h3>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">高中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">深入讲解物理化学概念，强化实验分析能力，备战高考。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥150/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-category="high" data-aos="fade-up" data-aos-delay="900">
+                    <div class="h-40 bg-teal-100 flex items-center justify-center">
+                        <i class="fa fa-language text-teal-600 text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">高中英语高分突破</h3>
+                            <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">高中</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">强化英语综合能力，提高应试技巧，冲刺高考英语高分。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-xl">¥150/h起</span>
+                            <a href="#contact" class="text-primary hover:text-primary/80 font-medium">立即咨询</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例 -->
+    <section id="success" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">教育成功案例</h2>
+                <p class="text-lg text-gray-600">我们已帮助10000+学生实现成绩提升，以下是部分成功案例。</p>
+            </div>
+            
+            <!-- 成绩提升图表 -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-16" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">学生成绩提升情况</h3>
+                <div class="h-80">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- 学生案例 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 案例一 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 bg-gray-200 flex items-center justify-center p-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-primary mb-2">+35</div>
+                                <p class="text-gray-600">高考数学提分</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">张同学 - 高考数学从95分到130分</h3>
+                            <p class="text-gray-600 mb-4">张同学高三数学成绩一直徘徊在95分左右，通过6个月的个性化辅导，高考数学取得130分的好成绩，成功考入理想大学。</p>
+                            <div class="flex items-center">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-600">张同学家长："非常感谢新思想教育的老师，孩子数学成绩提升明显，学习兴趣也大大提高。"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例二 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 bg-gray-200 flex items-center justify-center p-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-primary mb-2">+28</div>
+                                <p class="text-gray-600">中考英语提分</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">李同学 - 中考英语从72分到100分</h3>
+                            <p class="text-gray-600 mb-4">李同学初中英语基础薄弱，通过一年的个性化辅导，中考英语取得100分的好成绩，顺利进入重点高中。</p>
+                            <div class="flex items-center">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star-half-o text-yellow-400"></i>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-600">李同学家长："老师教学方法生动有趣，孩子英语成绩提升很快，现在对英语学习充满信心。"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例三 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 bg-gray-200 flex items-center justify-center p-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-primary mb-2">+22</div>
+                                <p class="text-gray-600">初中数学提分</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">王同学 - 初中数学从68分到90分</h3>
+                            <p class="text-gray-600 mb-4">王同学初中数学成绩一直不理想，通过一学期的个性化辅导，数学成绩从68分提升到90分，学习兴趣明显提高。</p>
+                            <div class="flex items-center">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-600">王同学家长："老师耐心负责，教学方法适合孩子，孩子数学成绩提升明显，学习自信心增强。"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例四 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 bg-gray-200 flex items-center justify-center p-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-primary mb-2">+30</div>
+                                <p class="text-gray-600">小学语文提分</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">赵同学 - 小学语文从70分到100分</h3>
+                            <p class="text-gray-600 mb-4">赵同学小学语文成绩中等，通过半年的个性化辅导，语文成绩从70分提升到100分，写作能力明显提高。</p>
+                            <div class="flex items-center">
+                                <div class="flex">
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                    <i class="fa fa-star text-yellow-400"></i>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-600">赵同学家长："老师教学方法独特，孩子语文成绩提升很快，现在喜欢上了阅读和写作。"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 家长评价 -->
+    <section class="py-16 md:py-24 testimonial-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">家长评价</h2>
+                <p class="text-lg text-white/90">听听选择新思想教育的家长怎么说。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 评价一 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex mb-6">
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                    </div>
+                    <p class="mb-6">"非常感谢新思想教育的老师，孩子在数学方面有了很大的进步，从原来的70多分提升到了90多分，学习兴趣也大大提高了。"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">张</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">张女士</h4>
+                            <p class="text-sm text-white/80">初二学生家长</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价二 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex mb-6">
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                    </div>
+                    <p class="mb-6">"老师教学方法生动有趣，孩子很喜欢上英语课，英语成绩从原来的80多分提升到了110多分，非常感谢！"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">李</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">李先生</h4>
+                            <p class="text-sm text-white/80">高一学生家长</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价三 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-8 card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex mb-6">
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star text-yellow-300"></i>
+                        <i class="fa fa-star-half-o text-yellow-300"></i>
+                    </div>
+                    <p class="mb-6">"孩子在新思想教育学习了一年，语文成绩有了明显提升，特别是写作能力，从原来的不会写到现在能写出优秀的作文，进步很大。"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="font-bold">王</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">王女士</h4>
+                            <p class="text-sm text-white/80">初三学生家长</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 立即咨询 -->
+    <section id="contact" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">立即咨询</h2>
+                <p class="text-lg text-gray-600">填写以下表单，我们的教育顾问将在24小时内与您联系，为您提供专业的教育咨询服务。</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up">
+                <div class="p-8">
+                    <form id="contact-form" class="space-y-6" action="contact.php" method="POST">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">家长姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">联系电话</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的联系电话">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="student-grade" class="block text-gray-700 font-medium mb-2">学生年级</label>
+                            <select id="student-grade" name="student-grade" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择年级</option>
+                                <option value="primary-1">小学一年级</option>
+                                <option value="primary-2">小学二年级</option>
+                                <option value="primary-3">小学三年级</option>
+                                <option value="primary-4">小学四年级</option>
+                                <option value="primary-5">小学五年级</option>
+                                <option value="primary-6">小学六年级</option>
+                                <option value="middle-1">初中一年级</option>
+                                <option value="middle-2">初中二年级</option>
+                                <option value="middle-3">初中三年级</option>
+                                <option value="high-1">高中一年级</option>
+                                <option value="high-2">高中二年级</option>
+                                <option value="high-3">高中三年级</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">辅导科目</label>
+                            <select id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">请选择科目</option>
+                                <option value="math">数学</option>
+                                <option value="chinese">语文</option>
+                                <option value="english">英语</option>
+                                <option value="physics">物理</option>
+                                <option value="chemistry">化学</option>
+                                <option value="biology">生物</option>
+                                <option value="history">历史</option>
+                                <option value="geography">地理</option>
+                                <option value="politics">政治</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的留言内容"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium text-lg flex items-center justify-center">
+                                <span>立即咨询</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="md:flex md:justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-primary font-bold text-xl">新</span>
+                        </div>
+                        <span class="text-xl font-bold">新思想教育</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md">引领未来教育的先行者，致力于为学生提供创新教育解决方案，激发无限潜能，培育未来领袖。</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                            <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">教育特色</a></li>
+                            <li><a href="#teachers" class="text-gray-400 hover:text-white transition-colors">师资力量</a></li>
+                            <li><a href="#courses" class="text-gray-400 hover:text-white transition-colors">课程体系</a></li>
+                            <li><a href="#success" class="text-gray-400 hover:text-white transition-colors">成功案例</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">联系方式</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fa fa-envelope mr-2 text-gray-400"></i>
+                                <a href="mailto:contact@newidealedu.com" class="text-gray-400 hover:text-white transition-colors">contact@newidealedu.com</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-phone mr-2 text-gray-400"></i>
+                                <a href="tel:4001234567" class="text-gray-400 hover:text-white transition-colors">
+</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-weixin mr-2 text-gray-400"></i>
+                                <span class="text-gray-400">xsxjiaoy</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-map-marker mr-2 text-gray-400"></i>
+                                <span class="text-gray-400">北京市海淀区</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">关注我们</h3>
+                        <div class="flex flex-col items-center">
+                            <div class="relative mb-2">
+                                <div class="w-32 h-32 bg-white/10 rounded-lg flex items-center justify-center p-2">
+                                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/ee0f3ab95406459586a5bccdf6de4a54~tplv-a9rns2rl98-image.image?rcl=2025111812045876445D4707E83FF91791&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1764043499&amp;x-signature=JujwYfPuov9%2FlMaXj8540bZ9Los%3D" alt="新思想教育微信公众号" class="w-full h-full object-contain">
+                                </div>
+                                <div class="absolute -bottom-2 -right-2 bg-white text-primary text-xs px-2 py-1 rounded">
+                                    扫码关注
+                                </div>
+                            </div>
+                            <p class="text-white font-bold mb-1">新思想教育</p>
+                            <p class="text-gray-400 text-sm text-center">扫码添加微信</p>
+                            <div class="flex space-x-4 mt-4">
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fa fa-weixin text-xl"></i>
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fa fa-weibo text-xl"></i>
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fa fa-qq text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2025 新思想教育. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2', 'shadow-lg');
+                    navbar.classList.remove('py-3', 'shadow-md');
+                } else {
+                    navbar.classList.add('py-3', 'shadow-md');
+                    navbar.classList.remove('py-2', 'shadow-lg');
+                }
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 课程筛选
+            const courseFilters = document.querySelectorAll('.course-filter');
+            const courseCards = document.querySelectorAll('.course-card');
+            
+            courseFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    const category = this.getAttribute('data-filter');
+                    
+                    // 更新按钮样式
+                    courseFilters.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-700');
+                    });
+                    this.classList.remove('bg-white', 'text-gray-700');
+                    this.classList.add('bg-primary', 'text-white');
+                    
+                    // 筛选课程
+                    courseCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 成绩提升图表
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            const scoreChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['语文', '数学', '英语', '物理', '化学', '生物'],
+                    datasets: [
+                        {
+                            label: '辅导前平均分',
+                            data: [75, 70, 80, 65, 60, 70],
+                            backgroundColor: 'rgba(156, 163, 175, 0.5)',
+                            borderColor: 'rgba(156, 163, 175, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '辅导后平均分',
+                            data: [90, 85, 92, 80, 75, 85],
+                            backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // 数字计数器动画
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                // 使用Intersection Observer检测元素是否可见
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+            
+            // 联系表单提交
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const studentGrade = document.getElementById('student-grade').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // 简单验证
+                if (!name || !phone || !studentGrade || !subject) {
+                    alert('请填写所有必填字段');
+                    return;
+                }
+                
+                // 模拟表单提交
+                alert('感谢您的咨询！我们的教育顾问将在24小时内与您联系。');
+                contactForm.reset();
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // 如果是移动端，点击后关闭菜单
+                        if (window.innerWidth < 768) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // GSAP动画
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // 英雄区域动画
+            gsap.from('.hero-gradient h1', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: 0.5
+            });
+            
+            gsap.from('.hero-gradient p', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 0.8
+            });
+            
+            gsap.from('.hero-gradient .flex.flex-col.sm\\:flex-row', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                delay: 1.1
+            });
+            
+            // 服务区域动画
+            gsap.utils.toArray('#services .card-hover').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top bottom-=100',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+            
+            // 教师区域动画
+            gsap.utils.toArray('#teachers .card-hover').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top bottom-=100',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+        });
+    </script>
+
+
+</body></html>
